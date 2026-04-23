@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>고민상담소 | 곧 찾아옵니다</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --border: rgba(255,255,255,0.06);
+    --text-primary: #e8e6e1;
+    --text-muted: #6b6a65;
+    --accent: #c4a882;
+    --accent-glow: rgba(196,168,130,0.15);
+    --warm: #3a2a1a;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: 'Noto Sans KR', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  /* --- grain overlay --- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* --- ambient glow --- */
+  .glow-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    opacity: 0.4;
+    animation: drift 20s ease-in-out infinite alternate;
+  }
+  .glow-orb.a {
+    width: 500px; height: 500px;
+    background: var(--warm);
+    top: -10%; left: -10%;
+  }
+  .glow-orb.b {
+    width: 350px; height: 350px;
+    background: rgba(100,80,60,0.3);
+    bottom: -5%; right: -5%;
+    animation-delay: -10s;
+    animation-duration: 25s;
+  }
+
+  @keyframes drift {
+    0% { transform: translate(0,0) scale(1); }
+    50% { transform: translate(40px,30px) scale(1.1); }
+    100% { transform: translate(-20px,50px) scale(0.95); }
+  }
+
+  /* --- main content --- */
+  .container {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 2rem;
+    max-width: 620px;
+    animation: fadeUp 1.2s cubic-bezier(0.22,1,0.36,1) both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(30px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+
+  /* --- logo mark --- */
+  .logo-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px; height: 72px;
+    border: 1.5px solid var(--border);
+    border-radius: 50%;
+    margin-bottom: 2.5rem;
+    position: relative;
+    animation: fadeUp 1.2s cubic-bezier(0.22,1,0.36,1) 0.15s both;
+  }
+  .logo-mark::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    border: 1px solid rgba(196,168,130,0.08);
+  }
+  .logo-mark svg {
+    width: 28px; height: 28px;
+    stroke: var(--accent);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .site-title {
+    font-family: 'Gowun Batang', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+    animation: fadeUp 1.2s cubic-bezier(0.22,1,0.36,1) 0.25s both;
+  }
+  .site-title .accent {
+    color: var(--accent);
+  }
+
+  .subtitle {
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    animation: fadeUp 1.2s cubic-bezier(0.22,1,0.36,1) 0.4s both;
+  }
+
+  /* --- status pill --- */
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border-radius: 100px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    letter-spacing: 0.03em;
+    animation: fadeUp 1.2s cubic-bezier(0.22,1,0.36,1) 0.55s both;
+  }
+  .status-dot {
+    width: 7px; height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; box-shadow: 0 0 0 0 var(--accent-glow); }
+    50% { opacity:0.6; box-shadow: 0 0 0 8px transparent; }
+  }
+
+  /* --- divider line --- */
+  .divider {
+    width: 48px;
+    height: 1px;
+    background: var(--border);
+    margin: 2.5rem auto;
+    animation: fadeUp 1.2s cubic-bezier(0.22,1,0.36,1) 0.7s both;
+  }
+
+  /* --- bottom info --- */
+  .bottom-info {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    animation: fadeUp 1.2s cubic-bezier(0.22,1,0.36,1) 0.85s both;
+  }
+  .bottom-info span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.6;
+  }
+  .bottom-info svg {
+    width: 14px; height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.5;
+  }
+
+  /* --- footer --- */
+  .footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    opacity: 0.35;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    z-index: 1;
+  }
+
+  /* --- responsive --- */
+  @media (max-width: 480px) {
+    .bottom-info { flex-direction: column; gap: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="glow-orb a"></div>
+<div class="glow-orb b"></div>
+
+<div class="container">
+  <div class="logo-mark">
+    <svg viewBox="0 0 24 24">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      <circle cx="12" cy="10" r="1" fill="currentColor" stroke="none"/>
+      <circle cx="8" cy="10" r="1" fill="currentColor" stroke="none"/>
+      <circle cx="16" cy="10" r="1" fill="currentColor" stroke="none"/>
+    </svg>
+  </div>
+
+  <h1 class="site-title">
+    인터넷 <span class="accent">고민상담소</span>
+  </h1>
+
+  <p class="subtitle">
+    누구에게도 말 못 했던 이야기,<br>
+    여기서 꺼내보세요.<br>
+    곧 문을 엽니다.
+  </p>
+
+  <div class="status-pill">
+    <span class="status-dot"></span>
+    준비 중 · Coming Soon
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="bottom-info">
+    <span>
+      <svg viewBox="0 0 24 24"><path d="M12 22s-8-4.5-8-11.8a8 8 0 1 1 16 0C20 17.5 12 22 12 22z"/><circle cx="12" cy="10" r="3"/></svg>
+      어디서든
+    </span>
+    <span>
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      24시간
+    </span>
+    <span>
+      <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      익명 보장
+    </span>
+  </div>
+</div>
+
+<div class="footer">© 2026 고민상담소</div>
+
+</body>
+</html>
